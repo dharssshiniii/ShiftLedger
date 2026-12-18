@@ -1,3 +1,90 @@
+# ShiftLedger · evidence review and novelty audit
+
+18 December 2026. Structured abstract review, not a systematic full-text review. Search window 1 December 2021 through 18 December 2026. Earlier foundations and undated products are considered separately.
+
+## Reproduction
+
+OpenAlex /works, search each literal query below with filter from_publication_date:2021-12-01,to_publication_date:2026-12-18 and per_page=25, default relevance. Retain DOI records with abstracts addressing the task, operational assumptions or evaluation. Exclude unrelated domains without a transferable method, redundant records and missing abstracts. Dates follow OpenAlex, which may index online-first versions. Preprints and repository records are not assumed peer reviewed. All limitations and proposed tests are reviewer interpretations except where explicitly attributed to authors.
+
+['aircraft spare parts inventory pooling','inventory allocation product substitution stockout','bipartite matching augmenting paths maximum matching','dialogue contradiction detection consistency','action item detection meeting summarization','factual consistency dialogue summarization','maintenance work orders text classification']
+
+## Selected publications
+
+### [BEYOND PAIRWISE CONTRADICTION DETECTION](https://doi.org/10.5281/zenodo.24479552)
+Ayush Kumar Nayak, Prem Prasad, Sumit Kumar Sinha (2026) · [Index record](https://openalex.org/W7238820682)
+
+Claim graphs localize conflicting statements across distance. Ticket IDs replace semantic retrieval here. Incorrect IDs hide relevant pairs.
+
+### [CDConv: A Benchmark for Contradiction Detection in Chinese Conversations](https://doi.org/10.18653/v1/2022.emnlp-main.2)
+Chujie Zheng, Jinfeng Zhou, Yinhe Zheng, Libiao Peng, Zhen Guo, Wenquan Wu, Zheng-Yu Niu, Hua Wu, Minlie Huang (2022) · [Index record](https://openalex.org/W4385574047)
+
+CDConv benchmarks Chinese multi-turn conflicts. Authors highlight contextual challenges. Single-line English classification cannot resolve references across turns.
+
+### [Improving Bot Response Contradiction Detection via Utterance Rewriting](https://doi.org/10.18653/v1/2022.sigdial-1.56)
+Di Jin, Sijia Liu, Yang Liu, Dilek Zeynep Hakkani-Tür (2022) · [Index record](https://openalex.org/W4389009407)
+
+Rewriting contextualizes bot responses and supports contradiction evidence. Preserving raw lines avoids rewrite errors but leaves pronouns unresolved.
+
+### [Meeting Action Item Detection with Regularized Context Modeling](https://doi.org/10.1109/icassp49357.2023.10096053)
+Jiaqing Liu, Chong Deng, Qinglin Zhang, Qian Chen, Wen Wang (2023) · [Index record](https://openalex.org/W4372341027)
+
+Regularized context modeling detects meeting action items. ShiftLedger assumes ticket association is already known. Evaluate ID extraction separately if inputs change.
+
+### [Abstractive Meeting Summarization: A Survey](https://doi.org/10.1162/tacl_a_00578)
+Virgile Rennard, Guokan Shang, Julie Hunter, Michalis Vazirgiannis (2023) · [Index record](https://openalex.org/W4385267186)
+
+This survey compares meeting summarization datasets, architectures and evaluation. Fluency is a poor proxy for status accuracy. Measure mixed-ticket precision directly.
+
+### [Improving Factual Consistency of Dialogue Summarization with Fact-Augmentation Mechanism](https://doi.org/10.1109/ijcnn55064.2022.9891885)
+Wenya Li, Xiaofei Zhou, Xu Bai, Shirui Pan (2022) · [Index record](https://openalex.org/W4312477371)
+
+Fact augmentation improves consistency in dialogue generation. Our output restricts generation to categories. A valid category can still contradict its source.
+
+### [Factual Dialogue Summarization via Learning from Large Language Models](https://doi.org/10.48550/arxiv.2406.14709)
+Rongxin Zhu, Jey Han Lau, Jianzhong Qi (2024) · [Index record](https://openalex.org/W4399986699)
+
+Learning from large models targets faithful summaries under resource constraints. Small hosted inference needs its own benchmark. Local Llama results cannot transfer automatically.
+
+### [TofuEval: Evaluating Hallucinations of LLMs on Topic-Focused Dialogue Summarization](https://doi.org/10.18653/v1/2024.naacl-long.251)
+Liyan Tang, Igor Shalyminov, Amy Wing‐mei Wong, Jon Burnsky, Jake W. Vincent, Yu’an Yang, Siffi Singh, Song Feng, Hwanjun Song, Hang Su, Lijia Sun, Yi Zhang, Saab Mansour, Kathleen R. McKeown (2024) · [Index record](https://openalex.org/W4401042292)
+
+TofuEval tests topic-specific factuality. Authors report shortcomings in LLM evaluation. Use independent human labels and retain errors instead of model self-grading.
+
+### [KPI Extraction from Maintenance Work Orders—A Comparison of Expert Labeling, Text Classification and AI-Assisted Tagging for Computing Failure Rates of Wind Turbines](https://doi.org/10.3390/en16247937)
+Marc‐Alexander Lutz, Bastian Schäfermeier, Rachael Sexton, Michael E. Sharp, Alden A. Dima, Stefan Faulstich, Jagan Mohini Aluri (2023) · [Index record](https://openalex.org/W4389365874)
+
+Expert labeling and text analysis extract wind maintenance KPIs. Work orders require domain interpretation. Test abbreviations and partial completion before field use.
+
+### [Generating Semantic Matches Between Maintenance Work Orders for Diagnostic Decision Support](https://doi.org/10.36001/phmconf.2022.v14i1.3241)
+Syed Meesam Raza Naqvi, Mohammad Ghufran, Safa Meraghni, Christophe Varnier, Jean‐Marc Nicod, Noureddine Zerhouni (2022) · [Index record](https://openalex.org/W4307715530)
+
+Semantic retrieval links similar repair orders for diagnostics. Explicit ticket grouping avoids similarity false positives but misses duplicate IDs for the same repair.
+
+### [Large Language Models for Failure Mode Classification: An Investigation](https://doi.org/10.48550/arxiv.2309.08181)
+Michael G. Stewart, Melinda R. Hodkiewicz, Sirui Li (2023) · [Index record](https://openalex.org/W4386841312)
+
+Failure-mode labeling compares language models on maintenance observations. Authors stress quality domain labels. Status categories are a narrower task and need independent annotation.
+
+## Implementation comparison
+
+Product pages are undated unless stated, accessed or screened via indexed descriptions on the review date. A gap means the cited evidence does not establish a capability. It does not mean the product lacks it.
+
+|Source|Documented scope|Gap and proposed check|Remaining limitation|
+|---|---|---|---|
+|[Fireflies](https://fireflies.ai/product/real-time)|Real-time notes and actions|Group open and done by key|No live capture|
+|[Otter](https://otter.ai/meeting-workflow)|Meeting follow-up|Display source labels side by side|No workflow integration|
+|[Henry2513](https://github.com/Henry2513/MeetingActionAgent)|Traceable action review in a course project|Compare keyword disagreements|No multi-agent review|
+|[minhal-coding](https://github.com/minhal-coding/ai-meeting-action-extractor)|Evidence-linked task extraction|Test mixed states under a shared ticket|Traceability itself overlaps|
+|[hrutishaa](https://github.com/hrutishaa/meetingmind)|Task ownership and dates|Retain uncertainty per line|No deadline parsing|
+|[US20250014572A1](https://patents.google.com/patent/US20250014572A1/en)|Conversational conflict monitoring|Test keyed status disagreement|No patent claim analysis|
+|[Agent DOC](https://devpost.com/software/agent-doc)|Document inconsistencies|Compare short shift updates|No document ingestion|
+
+## Post-build finding
+
+On the tuned example, local Llama flagged MX-31 while keywords missed it. This demonstrates paraphrase handling on one case. Opposing labels can reflect a valid change over time. The contribution is an auditable comparison with keywords, not a general contradiction detector.
+Rating: incrementally improved relative to the broader field, meaningfully improved only over the narrow baseline. No exact workflow match established within this screen. Insufficient evidence for a stronger novelty claim or legal clearance. The original selection threshold is therefore not independently confirmed.
+Additional web searches: site:github.com maximum matching Hall violator deficiency certificate, site:patents.google.com conversation contradiction detection statements, site:devpost.com contradictions project meeting decisions conflict detection. The original search log below includes unverified discovery links, not accepted publications.
+## Original screening record (historical, superseded by the findings above)
 # Screening · 18 Dec 2026
 Problem pool: substitute part shortages, disputed handovers, QA fixture reduction, flaky tests, build cycles, API retries, duplicate invoices, vendor deduplication, calibration conflicts, rotable forecasts, approval deadlocks, schema drift, late events, owner extraction, complaint redaction, warehouse picks, permit queues, library holds, retention conflicts, contract exceptions.
 Avoid overlap with existing QA/rules/routing projects, generic queues and forecasting without data. Shortlist scored in brief order. Company ratings /10 in priority order weighted 30/25/20/15/10 then doubled. Estimates based on role mix, not hiring data.
@@ -119,3 +206,4 @@ December 2021–December 2026 target plus foundations. Screen for allocation, ex
 - What's under the hood: Investigating Automatic Metrics on Meeting Summarization — <https://arxiv.org/abs/2404.11124>
 - RMAG-2026-07-0034_RS_Mag-Revised — <https://arxiv.org/pdf/2609.08020#page=8>
 - A Training-Free Mixture-of-Agents Framework for Multi-Document Summarization using LLMs and Knowledge Graphs — <https://arxiv.org/pdf/2606.03867#page=25>
+

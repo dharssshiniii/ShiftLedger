@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python -m unittest
 python -m uvicorn main:app --port 8212
 ```
-Open http://127.0.0.1:8212/ or /docs for Swagger. Tests insert synthetic reports. Dockerfile exposes 7860. Pass environment settings at runtime and use a reachable database host and model endpoint. Container build unverified. No public deployment yet.
+Open http://127.0.0.1:8212/ or /docs for Swagger. Tests insert synthetic reports. Dockerfile exposes 7860. The demo container starts its own temporary MySQL instance and a quantized SmolLM2-135M-Instruct model via llama.cpp. No external inference credentials required. Reports disappear on restart. The local Ollama scores below do not describe hosted inference.
 
 ## Architecture
 ```
@@ -30,3 +30,4 @@ Five unittest methods passed including real MySQL round-trip, form submission, i
 
 ## Differentiation after testing
 Compared with keywords the demo exposes an additional mixed ticket with line evidence. No inference of chronology, identity or intent beyond explicit ticket grouping. Model errors and prompt injection remain possible. Meaningful improvement over the tested baseline only. See [research notes](Research.md) and [interview guide](Interview.md).
+
