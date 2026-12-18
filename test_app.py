@@ -9,6 +9,18 @@ client = TestClient(app)
 
 
 class Tests(unittest.TestCase):
+    @patch.dict("os.environ", {"LOCAL_INFERENCE": "1"})
+    @patch("core.httpx.post")
+    def test_hosted_inference(self, post):
+        core.classify_one.cache_clear()
+        self.addCleanup(core.classify_one.cache_clear)
+        post.return_value.json.return_value = {"content": " open"}
+        self.assertEqual(core.classify_one("Awaiting inspection"), "open")
+        self.assertEqual(post.call_args.args[0], "http://127.0.0.1:8081/completion")
+        post.return_value.json.return_value = {"content": "invented"}
+        with self.assertRaises(ValueError):
+            core.classify_one("No reliable status")
+
     def test_history(self):
         result = client.post("/runs",json={"data":core.sample}).json()
         self.assertEqual(client.get("/runs/"+result["id"]).json(),result["report"])

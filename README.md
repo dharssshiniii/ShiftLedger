@@ -1,4 +1,8 @@
 # ShiftLedger
+
+[Live demo](https://shiftledger-f9y6.onrender.com/) · [API documentation](https://shiftledger-f9y6.onrender.com/docs)
+
+Select **Use language model** and run the example. On 18 December 2026 the hosted model flagged MX-31 while keywords flagged no tickets. Both reports were retrieved unchanged from MySQL. Verified the AI form in Chrome. This is a demonstration case, not an independent accuracy evaluation. The free service may sleep and reports reset on restart.
 Help shift leads spot tickets described as both finished and unfinished, with original statements beside each decision.
 
 ![Browser run](demo.png)
@@ -30,4 +34,5 @@ Five unittest methods passed including real MySQL round-trip, form submission, i
 
 ## Differentiation after testing
 Compared with keywords the demo exposes an additional mixed ticket with line evidence. No inference of chronology, identity or intent beyond explicit ticket grouping. Model errors and prompt injection remain possible. Meaningful improvement over the tested baseline only. See [research notes](Research.md) and [interview guide](Interview.md).
+
 
