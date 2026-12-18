@@ -33,7 +33,11 @@ try:
         cur.execute("ALTER USER 'root'@'localhost' ACCOUNT LOCK")
     db.close()
     os.environ.update(DB_USER="demo", DB_PASSWORD=pw)
+    model = subprocess.Popen(["/inference/llama-server","-m","model.gguf","--host","127.0.0.1",
+        "--port","8081","-c","768","-t","1","-np","1","-b","64","-ub","64"],
+        env={**os.environ,"LD_LIBRARY_PATH":"/inference"})
     uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT","7860")), limit_concurrency=10)
 finally:
     server.terminate()
     server.wait()
+
