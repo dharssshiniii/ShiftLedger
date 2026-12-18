@@ -34,10 +34,20 @@ try:
     db.close()
     os.environ.update(DB_USER="demo", DB_PASSWORD=pw)
     model = subprocess.Popen(["/inference/llama-server","-m","model.gguf","--host","127.0.0.1",
-        "--port","8081","-c","768","-t","1","-np","1","-b","64","-ub","64"],
+        "--port","8081","--no-warmup","-c","768","-t","1","-np","1","-b","64","-ub","64"],
         env={**os.environ,"LD_LIBRARY_PATH":"/inference"})
+    @app.get("/health/model")
+    def model_health():
+        import httpx
+        if model.poll() is not None:
+            return {"ready": False, "exit": model.returncode}
+        try:
+            return {"ready": httpx.get("http://127.0.0.1:8081/health",timeout=2).is_success}
+        except httpx.HTTPError:
+            return {"ready": False}
     uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT","7860")), limit_concurrency=10)
 finally:
     server.terminate()
     server.wait()
+
 
