@@ -65,6 +65,12 @@ Michael G. Stewart, Melinda R. Hodkiewicz, Sirui Li (2023) · [Index record](htt
 
 Failure-mode labeling compares language models on maintenance observations. Authors stress quality domain labels. Status categories are a narrower task and need independent annotation.
 
+## Foundational work outside the date window
+
+- S. Welleck et al. (2019), [Dialogue Natural Language Inference](https://aclanthology.org/P19-1363/). The authors formulate dialogue consistency as inference and provide a dataset. Our approach uses ticket IDs and independently predicted statuses. It cannot determine whether two statements entail one another or refer to the same subtask. A pairwise entailment baseline would test that limitation.
+
+Search log supplement, 18 December 2026: site:aclanthology.org dialogue natural language inference Welleck 2019.
+
 ## Implementation comparison
 
 Product pages are undated unless stated, accessed or screened via indexed descriptions on the review date. A gap means the cited evidence does not establish a capability. It does not mean the product lacks it.
@@ -206,4 +212,5 @@ December 2021–December 2026 target plus foundations. Screen for allocation, ex
 - What's under the hood: Investigating Automatic Metrics on Meeting Summarization — <https://arxiv.org/abs/2404.11124>
 - RMAG-2026-07-0034_RS_Mag-Revised — <https://arxiv.org/pdf/2609.08020#page=8>
 - A Training-Free Mixture-of-Agents Framework for Multi-Document Summarization using LLMs and Knowledge Graphs — <https://arxiv.org/pdf/2606.03867#page=25>
+
 
